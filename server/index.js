@@ -1,4 +1,11 @@
 const httpServer = require("http").createServer();
+// 1. Serve the compiled Vue frontend from the dist folder
+app.use(express.static(path.join(__dirname, "../dist")));
+
+// 2. Fallback to index.html for any other GET requests
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "../dist/index.html"));
+});
 const io = require("socket.io")(httpServer, {
   cors: {
     origin: "https://openchat-ldty.onrender.com",
