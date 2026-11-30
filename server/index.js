@@ -1,7 +1,7 @@
 const httpServer = require("http").createServer();
 const io = require("socket.io")(httpServer, {
   cors: {
-    origin: "https://your-chat-frontend.onrender.com",
+    origin: "https://openchat-ldty.onrender.com",
     methods: ["GET", "POST"]
   }
 });
